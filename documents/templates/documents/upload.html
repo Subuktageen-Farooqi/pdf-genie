@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>PDF Genie</title>
+    </head>
+    <body>
+        <h2>PDF Genie - Upload Documents</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Upload</button>
+        </form>
+
+        {% if uploaded_file %}
+            <p><strong>Uploaded:</strong> {{ uploaded_file.name }}</p>
+            <hr>
+            <p><strong>DEBUG</strong></p>
+            <p>saved_name: {{ saved_name }}</p>
+            <p>saved_url: {{ saved_url }}</p>
+            {% if saved_url %}
+                <p><a href="{{ saved_url }}" target="_blank">Open uploaded file</a></p>
+            {% endif %}
+        {% endif %}
+    </body>
+</html>
